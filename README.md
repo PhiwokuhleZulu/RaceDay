@@ -85,7 +85,8 @@ RaceDay.Web includes a Dockerfile
 Every push to the main branch triggers the GitHub Actions workflow, which restores dependencies and compiles both RaceDay.API and RaceDay.Web, and executes all xUnit automated tests.
 
 ### CI/CD Passing Workflow Screenshot
-<img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/d6cf6959-a140-4f74-8879-6ad99f4d9fa2" />
+![Uploading image.png…]()
+
 
 ---
 ## 6. References and AI Disclosure
