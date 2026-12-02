@@ -1,0 +1,97 @@
+﻿@model IEnumerable<RaceDay.Web.Models.EnrolmentViewModel>
+@{
+    ViewData["Title"] = "Participant Roster";
+}
+
+<style>
+    .hero-banner {
+        background-color: #D6E6C3;
+        border-radius: 28px;
+        padding: 32px 36px;
+    }
+
+    .table-container-card {
+        background-color: #CDCFB7;
+        border-radius: 24px;
+        padding: 24px;
+    }
+
+    .custom-table {
+        margin-bottom: 0;
+        background-color: transparent;
+    }
+
+    .custom-table th {
+        background-color: transparent;
+        color: #1C1C1C;
+        font-weight: 700;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+        padding: 16px 20px;
+    }
+
+    .custom-table td {
+        background-color: transparent;
+        color: #1C1C1C;
+        padding: 16px 20px;
+        vertical-align: middle;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .badge-category-white {
+        background-color: #FFFFFF;
+        color: #1C1C1C;
+        border-radius: 12px;
+        padding: 4px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container my-4">
+    <div class="hero-banner mb-4 shadow-sm d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">Registered Participants Roster</h2>
+            <p class="text-dark fs-6 mb-0">View all athletes who have confirmed registration for this event.</p>
+        </div>
+        <a asp-action="Dashboard" class="btn btn-outline-dark rounded-pill px-4">← Dashboard</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <p class="text-muted fs-5">No participants have registered for this event yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-container-card shadow-sm">
+            <div class="table-responsive">
+                <table class="table custom-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Enrolment ID</th>
+                            <th>Athlete Name</th>
+                            <th>Email</th>
+                            <th>Category</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var entry in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold">#@entry.EnrolmentID</td>
+                                <td class="fw-bold fs-6">@entry.ParticipantName</td>
+                                <td class="text-secondary fw-medium">@entry.Email</td>
+                                <td>
+                                    <span class="badge-category-white shadow-sm">@entry.CategoryName</span>
+                                </td>
+                                <td class="text-secondary fw-medium">@entry.EnrolmentDate.ToString("yyyy - MM - dd") at @entry.EnrolmentDate.ToString("HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

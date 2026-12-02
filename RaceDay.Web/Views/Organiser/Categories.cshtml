@@ -1,0 +1,119 @@
+﻿@model IEnumerable<RaceDay.Web.Models.CategoryViewModel>
+@{
+    ViewData["Title"] = "Event Categories";
+    var ev = ViewBag.Event as RaceDay.Web.Models.EventViewModel;
+}
+
+<style>
+    .hero-banner {
+        background-color: #D6E6C3;
+        border-radius: 28px;
+        padding: 32px 36px;
+    }
+
+    .form-card {
+        background-color: #CDCFB7;
+        border-radius: 24px;
+        border: none;
+        padding: 28px;
+    }
+
+    .form-input-pill {
+        background-color: #FFFFFF;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        box-shadow: none !important;
+    }
+
+    .btn-add-pink {
+        background-color: #FFDDDD;
+        color: #1C1C1C;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 24px;
+        font-weight: 600;
+        transition: background-color 0.2s ease;
+    }
+
+    .btn-add-pink:hover {
+        background-color: #F8C8C8;
+    }
+
+    .category-list-card {
+        background-color: #CDCFB7;
+        border-radius: 24px;
+        padding: 28px;
+    }
+
+    .category-item-white {
+        background-color: #FFFFFF;
+        border-radius: 18px;
+        padding: 14px 20px;
+        border: none;
+        margin-bottom: 12px;
+    }
+</style>
+
+<div class="container my-4">
+    <div class="hero-banner mb-4 shadow-sm d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">Categories for: @ev?.EventName</h2>
+            <p class="text-dark fs-6 mb-0">Manage and add entry categories for this race event.</p>
+        </div>
+        <a asp-action="Events" class="btn btn-outline-dark rounded-pill px-4">← Back to Events</a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success border-0 rounded-4 mb-4">@TempData["SuccessMessage"]</div>
+    }
+
+    <div class="row g-4">
+        <!-- Add Category Form -->
+        <div class="col-md-5">
+            <div class="card form-card shadow-sm">
+                <h4 class="fw-bold text-dark mb-3">Add New Category</h4>
+                <form asp-action="AddCategory" method="post">
+                    <input type="hidden" name="eventId" value="@ev?.EventID" />
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-dark px-2 mb-1 small">Category Name</label>
+                        <input name="CategoryName" class="form-control form-input-pill" placeholder="e.g. Open Senior 10km" required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark px-2 mb-1 small">Description</label>
+                        <input name="Description" class="form-control form-input-pill" placeholder="e.g. Athletes aged 20-39" />
+                    </div>
+                    <button type="submit" class="btn btn-add-pink w-100">Add Category</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Category List -->
+        <div class="col-md-7">
+            <div class="card category-list-card shadow-sm">
+                <h4 class="fw-bold text-dark mb-3">Configured Categories</h4>
+                @if (!Model.Any())
+                {
+                    <p class="text-secondary mb-0">No categories added to this race yet.</p>
+                }
+                else
+                {
+                    <div class="d-flex flex-column">
+                        @foreach (var cat in Model)
+                        {
+                            <div class="category-item-white shadow-sm d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="fw-bold text-dark mb-1">@cat.CategoryName</h6>
+                                    <small class="text-secondary">@cat.Description</small>
+                                </div>
+                                <span class="badge bg-light text-dark rounded-pill px-3 py-2 border">ID: @cat.CategoryID</span>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

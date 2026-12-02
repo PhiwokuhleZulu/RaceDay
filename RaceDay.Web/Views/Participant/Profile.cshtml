@@ -1,0 +1,153 @@
+﻿@model RaceDay.Web.Models.ParticipantProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<style>
+    .profile-card {
+        background-color: #CDCFB7; 
+        border-radius: 28px;
+        border: none;
+        padding: 40px;
+    }
+
+    .avatar-upload-wrapper {
+        position: relative;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        cursor: pointer;
+        overflow: hidden;
+        margin: 0 auto;
+        background-color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .avatar-upload-wrapper:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .avatar-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .avatar-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.35);
+        color: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .avatar-upload-wrapper:hover .avatar-overlay {
+        opacity: 1;
+    }
+
+    .details-box {
+        border: 1.5px solid #FFFFFF;
+        border-radius: 24px;
+        padding: 36px 40px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .role-badge-pink {
+        background-color: #FFDDDD; 
+        color: #1C1C1C;
+        border-radius: 12px;
+        padding: 4px 16px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+</style>
+
+<div class="container my-5">
+    <!-- Success / Error Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success border-0 rounded-4 mb-4">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger border-0 rounded-4 mb-4">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <!-- Outer Profile Card -->
+    <div class="card profile-card shadow-sm">
+        <div class="row align-items-center g-4">
+            <!-- Left Side: Interactive Profile Picture -->
+            <div class="col-md-5 text-center">
+                <form id="profilePicForm" asp-action="UploadProfilePicture" method="post" enctype="multipart/form-data">
+                    <!-- Hidden File Input -->
+                    <input type="file" 
+                           id="profilePictureInput" 
+                           name="profilePicture" 
+                           accept="image/*" 
+                           style="display: none;" 
+                           onchange="document.getElementById('profilePicForm').submit();" />
+
+                    <!-- Clickable Avatar Wrapper -->
+                    <div class="avatar-upload-wrapper" onclick="document.getElementById('profilePictureInput').click();" title="Click to change picture">
+                        @if (!string.IsNullOrEmpty(Model.ProfilePictureUrl))
+                        {
+                            <img src="@Model.ProfilePictureUrl" class="avatar-img" alt="Profile Picture" />
+                        }
+                        else
+                        {
+                            <div class="w-100 h-100 bg-white d-flex align-items-center justify-content-center">
+                                <span style="font-size: 4rem; color: #CDCFB7;">👤</span>
+                            </div>
+                        }
+                        
+                        <!-- Hover Overlay -->
+                        <div class="avatar-overlay">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-1">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                            <span>Change Photo</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Side: Participant Details Box -->
+            <div class="col-md-7">
+                <div class="details-box">
+                    <h2 class="fw-bold text-dark mb-4">@Model.FirstName @Model.LastName</h2>
+                    
+                    <div class="mb-3">
+                        <span class="fw-bold text-dark me-2">Email:</span>
+                        <span class="text-dark">@Model.Email</span>
+                    </div>
+                    
+                    <div>
+                        <span class="fw-bold text-dark me-2">Role:</span>
+                        <span class="role-badge-pink text-capitalize">@Model.Role</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

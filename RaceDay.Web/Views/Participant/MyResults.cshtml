@@ -1,0 +1,118 @@
+﻿@model IEnumerable<RaceDay.Web.Models.ParticipantResultViewModel>
+@{
+    ViewData["Title"] = "My Race Results";
+}
+
+<style>
+    .hero-banner {
+        background-color: #D6E6C3; 
+        border-radius: 28px;
+        padding: 32px 36px;
+    }
+
+    /* Container Box for Table */
+    .results-table-container {
+        background-color: #CDCFB7; 
+        border-radius: 24px;
+        padding: 24px;
+    }
+
+    .custom-results-table {
+        margin-bottom: 0;
+        background-color: transparent;
+    }
+
+    .custom-results-table th {
+        background-color: transparent;
+        color: #1C1C1C;
+        font-weight: 700;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+        padding: 16px 20px;
+    }
+
+    .custom-results-table td {
+        background-color: transparent;
+        color: #1C1C1C;
+        padding: 16px 20px;
+        vertical-align: middle;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .custom-results-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* Badges */
+    .badge-category-white {
+        background-color: #FFFFFF;
+        color: #1C1C1C;
+        border-radius: 12px;
+        padding: 4px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-position-pink {
+        background-color: #FFDDDD; 
+        color: #1C1C1C;
+        border-radius: 12px;
+        padding: 4px 14px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+</style>
+
+<div class="container my-4">
+    <!-- Hero Header -->
+    <div class="hero-banner mb-4 shadow-sm">
+        <h2 class="fw-bold text-dark mb-1">My Race History & Results</h2>
+        <p class="text-dark fs-6 mb-0">Track your recorded finish times and official placements across completed events.</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <p class="text-muted fs-5">No official race results recorded yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="results-table-container shadow-sm">
+            <div class="table-responsive">
+                <table class="table custom-results-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Category</th>
+                            <th>Finish Time</th>
+                            <th>Overall Position</th>
+                            <th>Date Captured</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var res in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold fs-6">@res.EventName</td>
+                                <td>
+                                    <span class="badge-category-white shadow-sm">@res.CategoryName</span>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-dark fs-6">@res.FinishTime.ToString(@"hh\:mm\:ss")</span>
+                                </td>
+                                <td>
+                                    <span class="badge-position-pink">#@res.Position</span>
+                                </td>
+                                <td class="text-secondary fw-medium">
+                                    @res.CapturedDate.ToString("yyyy - MM - dd")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

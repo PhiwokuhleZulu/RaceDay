@@ -1,0 +1,101 @@
+﻿@model IEnumerable<RaceDay.Web.Models.EnrolmentViewModel>
+@{
+    ViewData["Title"] = "My Enrolments";
+}
+
+<style>
+    .hero-banner {
+        background-color: #D6E6C3; 
+        border-radius: 28px;
+        padding: 32px 36px;
+    }
+
+    /* Enrolment Card Styling */
+    .enrolment-card {
+        background-color: #CDCFB7; 
+        border-radius: 24px;
+        border: none;
+        padding: 24px 28px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .enrolment-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .badge-confirmed-pill {
+        background-color: #A3D9A5; 
+        color: #1C1C1C;
+        border-radius: 12px;
+        padding: 6px 16px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .badge-category-pill {
+        background-color: #FFFFFF;
+        color: #1C1C1C;
+        border-radius: 12px;
+        padding: 4px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .btn-browse-link {
+        color: #1C1C1C;
+        font-weight: 700;
+        text-decoration: underline;
+    }
+</style>
+
+<div class="container my-4">
+    <!-- Hero Header -->
+    <div class="hero-banner mb-4 shadow-sm">
+        <h2 class="fw-bold text-dark mb-1">My Active Race Enrolments</h2>
+        <p class="text-dark fs-6 mb-0">View all upcoming races you've confirmed entry for.</p>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success border-0 rounded-4 mb-4">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <p class="text-muted fs-5 mb-2">You are not currently enroled in any events.</p>
+            <a asp-action="Index" class="btn-browse-link">Browse upcoming events to join!</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var entry in Model)
+            {
+                <div class="col-md-6">
+                    <div class="card enrolment-card shadow-sm h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h4 class="fw-bold text-dark mb-0">@entry.EventName</h4>
+                            <span class="badge-confirmed-pill text-uppercase">CONFIRMED</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="small text-secondary d-block mb-1 fw-semibold">Category</span>
+                            <span class="badge-category-pill shadow-sm">@entry.CategoryName</span>
+                        </div>
+
+                        <div class="mt-auto pt-2 border-top border-white border-opacity-50 d-flex justify-content-between align-items-center">
+                            <span class="small text-secondary fw-medium">Registered On</span>
+                            <span class="small text-dark fw-bold">@entry.EnrolmentDate.ToString("yyyy - MM - dd") at @entry.EnrolmentDate.ToString("HH:mm")</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

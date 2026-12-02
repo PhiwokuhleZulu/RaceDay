@@ -1,0 +1,129 @@
+﻿@model RaceDay.Web.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    .auth-card {
+        background-color: #CDCFB7; 
+        border-radius: 28px;
+        border: none;
+        padding: 36px 36px;
+    }
+
+    .auth-title {
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+
+    .auth-title .pink-accent {
+        color: #EBA4A4; 
+    }
+
+    .auth-input-pill, .auth-select-pill {
+        background-color: #FFFFFF;
+        border: none;
+        border-radius: 20px;
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        box-shadow: none !important;
+    }
+
+    .btn-auth-submit {
+        background-color: #FFDDDD; 
+        color: #1C1C1C;
+        border: none;
+        border-radius: 20px;
+        padding: 12px 24px;
+        font-weight: 600;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    .btn-auth-submit:hover {
+        background-color: #F8C8C8;
+        color: #000000;
+    }
+
+    .auth-link-pink {
+        color: #EBA4A4;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .auth-link-pink:hover {
+        color: #d88b8b;
+        text-decoration: underline;
+    }
+</style>
+
+<div class="row justify-content-center my-5">
+    <div class="col-md-7 col-lg-5">
+        <div class="card auth-card shadow-sm">
+            <!-- Header Title -->
+            <div class="text-center mb-4">
+                <h2 class="auth-title text-dark">Race<span class="pink-accent">Day</span> Registration</h2>
+            </div>
+
+            <!-- Registration Form -->
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <!-- First & Last Name side-by-side -->
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="FirstName" class="form-label fw-bold text-dark px-2 mb-1">Firstname</label>
+                        <input asp-for="FirstName" class="form-control auth-input-pill" />
+                        <span asp-validation-for="FirstName" class="text-danger small px-2"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="LastName" class="form-label fw-bold text-dark px-2 mb-1">Lastname</label>
+                        <input asp-for="LastName" class="form-control auth-input-pill" />
+                        <span asp-validation-for="LastName" class="text-danger small px-2"></span>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-bold text-dark px-2 mb-1">Email</label>
+                    <input asp-for="Email" class="form-control auth-input-pill" />
+                    <span asp-validation-for="Email" class="text-danger small px-2"></span>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label fw-bold text-dark px-2 mb-1">Phone Number</label>
+                    <input asp-for="PhoneNumber" class="form-control auth-input-pill" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger small px-2"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label fw-bold text-dark px-2 mb-1">Password</label>
+                    <input asp-for="Password" class="form-control auth-input-pill" />
+                    <span asp-validation-for="Password" class="text-danger small px-2"></span>
+                </div>
+
+                <!-- Account Role Selection -->
+                <div class="mb-4">
+                    <label asp-for="RoleName" class="form-label fw-bold text-dark px-2 mb-1">Account Role</label>
+                    <select asp-for="RoleName" class="form-select auth-select-pill">
+                        <option value="Participant">Participant (Athlete)</option>
+                        <option value="Organiser">Organiser (Race Director)</option>
+                    </select>
+                    <span asp-validation-for="RoleName" class="text-danger small px-2"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-auth-submit w-100 mb-3">Register Account</button>
+
+                <!-- Footer Link -->
+                <div class="text-center">
+                    <p class="small text-secondary mb-0">
+                        Already have an account? 
+                        <a asp-action="Login" class="auth-link-pink">Login here</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,187 @@
+﻿@model RaceDay.Web.Models.OrganiserDashboardViewModel
+@{
+    ViewData["Title"] = "Organiser Dashboard";
+}
+
+<style>
+    .hero-banner {
+        background-color: #D6E6C3;
+        border-radius: 28px;
+        padding: 32px 36px;
+    }
+
+    .stat-card-olive {
+        background-color: #CDCFB7;
+        border-radius: 24px;
+        border: none;
+        padding: 24px;
+        text-align: center;
+    }
+
+    .btn-create-pink {
+        background-color: #FFDDDD;
+        color: #1C1C1C;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 24px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+    }
+
+    .btn-create-pink:hover {
+        background-color: #F8C8C8;
+        color: #000000;
+    }
+
+    .table-container-card {
+        background-color: #CDCFB7;
+        border-radius: 24px;
+        padding: 24px;
+    }
+
+    .custom-table {
+        margin-bottom: 0;
+        background-color: transparent;
+    }
+
+    .custom-table th {
+        background-color: transparent;
+        color: #1C1C1C;
+        font-weight: 700;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+        padding: 16px 20px;
+    }
+
+    .custom-table td {
+        background-color: transparent;
+        color: #1C1C1C;
+        padding: 14px 20px;
+        vertical-align: middle;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .discipline-badge {
+        background-color: #E2E4D8;
+        color: #1C1C1C;
+        border-radius: 10px;
+        padding: 4px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .btn-action-white {
+        background-color: #FFFFFF;
+        color: #1C1C1C;
+        border-radius: 16px;
+        padding: 5px 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .btn-action-green {
+        background-color: #A3D9A5;
+        color: #1C1C1C;
+        border-radius: 16px;
+        padding: 5px 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .btn-action-pink {
+        background-color: #FFDDDD;
+        color: #1C1C1C;
+        border-radius: 16px;
+        padding: 5px 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+</style>
+
+<div class="container my-4">
+    <div class="hero-banner mb-4 shadow-sm d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">Organiser Summary Dashboard</h2>
+            <p class="text-dark fs-6 mb-0">Overview of your hosted events, enrolments, and race day management.</p>
+        </div>
+        <a asp-controller="Organiser" asp-action="CreateEvent" class="btn-create-pink shadow-sm">+ Create New Event</a>
+    </div>
+
+    <!-- Stats Summary Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="stat-card-olive shadow-sm">
+                <span class="fw-bold text-dark d-block mb-1 fs-5">Total Events Hosted</span>
+                <span class="display-4 fw-bold text-dark">@Model.TotalEventsCreated</span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="stat-card-olive shadow-sm">
+                <span class="fw-bold text-dark d-block mb-1 fs-5">Upcoming Races</span>
+                <span class="display-4 fw-bold text-dark">@Model.UpcomingEventsCount</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <h4 class="fw-bold text-dark mb-3">Your Scheduled Races</h4>
+    @if (!Model.OrganiserEvents.Any())
+    {
+        <div class="text-center py-5">
+            <p class="text-muted fs-5">You have not created any events yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-container-card shadow-sm">
+            <div class="table-responsive">
+                <table class="table custom-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Banner</th>
+                            <th>Event Name</th>
+                            <th>Type</th>
+                            <th>Date & Time</th>
+                            <th>Location</th>
+                            <th>Distance</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ev in Model.OrganiserEvents)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(ev.ImageUrl))
+                                    {
+                                        <img src="@ev.ImageUrl" alt="Banner" style="width: 60px; height: 40px; object-fit: cover;" class="rounded-3 shadow-sm" />
+                                    }
+                                    else
+                                    {
+                                        <span class="small text-muted fw-semibold">No Banner</span>
+                                    }
+                                </td>
+                                <td class="fw-bold fs-6">@ev.EventName</td>
+                                <td><span class="discipline-badge text-capitalize">@ev.EventType</span></td>
+                                <td class="text-secondary fw-medium">@ev.EventDate.ToString("yyyy - MM - dd") at @ev.EventTime.ToString(@"hh\:mm")</td>
+                                <td class="text-secondary fw-medium">@ev.Location</td>
+                                <td class="fw-bold">@ev.Distance.ToString("G29")km</td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <a asp-action="Categories" asp-route-eventId="@ev.EventID" class="btn-action-white">Categories</a>
+                                        <a asp-action="Enrolments" asp-route-eventId="@ev.EventID" class="btn-action-green">Roster</a>
+                                        <a asp-action="Results" asp-route-eventId="@ev.EventID" class="btn-action-pink">Results</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

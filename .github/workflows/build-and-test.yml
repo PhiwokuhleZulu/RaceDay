@@ -1,0 +1,32 @@
+name: RaceDay CI/CD Build & Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Setup .NET 10 SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Restore Dependencies
+      run: dotnet restore
+
+    - name: Build RaceDay.API
+      run: dotnet build RaceDay/RaceDay.API.csproj --configuration Release --no-restore
+
+    - name: Build RaceDay.Web (MVC)
+      run: dotnet build RaceDay.Web/RaceDay.Web.csproj --configuration Release --no-restore
+
+    - name: Run Automated Unit Tests
+      run: dotnet test RaceDay.Tests --configuration Release --verbosity normal

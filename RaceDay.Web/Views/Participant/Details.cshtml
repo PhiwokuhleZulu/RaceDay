@@ -1,0 +1,150 @@
+﻿@model RaceDay.Web.Models.EventViewModel
+@{
+    ViewData["Title"] = Model.EventName;
+}
+
+<style>
+    .event-details-card {
+        background-color: #D6E6C3; 
+        border-radius: 28px;
+        border: none;
+        overflow: hidden;
+        padding: 0;
+    }
+
+    .event-banner-img {
+        width: 100%;
+        max-height: 360px;
+        object-fit: cover;
+    }
+
+    .event-details-body {
+        padding: 36px 40px;
+    }
+
+    .discipline-badge {
+        background-color: #E2E4D8;
+        color: #1C1C1C;
+        border-radius: 12px;
+        padding: 6px 18px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    /* Category Card Styling */
+    .category-card {
+        background-color: #CDCFB7; 
+        border-radius: 24px;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .btn-enrol-pill {
+        background-color: #FFDDDD; 
+        color: #1C1C1C;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 24px;
+        font-weight: 600;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    .btn-enrol-pill:hover {
+        background-color: #F8C8C8;
+        color: #000000;
+    }
+
+    /* Custom alert for empty categories */
+    .no-categories-alert {
+        background-color: #CDCFB7;
+        color: #1C1C1C;
+        border-radius: 20px;
+        padding: 18px 24px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container my-4">
+    <!-- Error Message Alert -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger border-0 rounded-4 mb-4">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <!-- Main Details Container Card -->
+    <div class="card event-details-card shadow-sm">
+        <!-- Event Banner Image -->
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="event-banner-img" alt="@Model.EventName" />
+        }
+        else
+        {
+            <div class="bg-white d-flex align-items-center justify-content-center text-muted" style="height: 240px;">
+                <span class="fw-semibold">No Banner Image Available</span>
+            </div>
+        }
+
+        <div class="event-details-body">
+            <!-- Title & Discipline Badge -->
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <h2 class="fw-bold text-dark mb-0 fs-1">@Model.EventName</h2>
+                <span class="discipline-badge text-capitalize ms-3">@Model.EventType</span>
+            </div>
+
+            <p class="text-secondary fs-6 mb-4">@Model.Description</p>
+
+            <!-- Metadata Row -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <span class="fw-bold text-dark d-block mb-1">Date & Time</span>
+                    <span class="text-dark">@Model.EventDate.ToString("yyyy-MM-dd") at @Model.EventTime.ToString(@"hh\:mm")</span>
+                </div>
+                <div class="col-md-4">
+                    <span class="fw-bold text-dark d-block mb-1">Location</span>
+                    <span class="text-dark">@Model.Location</span>
+                </div>
+                <div class="col-md-4">
+                    <span class="fw-bold text-dark d-block mb-1">Total Distance</span>
+                    <span class="text-dark">@Model.Distance.ToString("G29")km</span>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <h4 class="fw-bold text-dark mb-3">Available Categories</h4>
+
+            @if (!Model.Categories.Any())
+            {
+                <!-- Custom alert with requested #CDCFB7 background -->
+                <div class="no-categories-alert shadow-sm">
+                    No entry categories have been set up for this event yet.
+                </div>
+            }
+            else
+            {
+                <div class="row g-3">
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <div class="col-12">
+                            <div class="category-card shadow-sm">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-1">@cat.CategoryName</h5>
+                                    <p class="small text-secondary mb-0">@cat.Description</p>
+                                </div>
+                                <form asp-action="Enrol" method="post" class="m-0">
+                                    <input type="hidden" name="eventId" value="@Model.EventID" />
+                                    <input type="hidden" name="categoryId" value="@cat.CategoryID" />
+                                    <button type="submit" class="btn btn-enrol-pill">Enrol Now</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,150 @@
+﻿@model RaceDay.Web.Models.ParticipantEventDiscoveryViewModel
+@{
+    ViewData["Title"] = "Browse Events";
+}
+
+<style>
+    /* Custom Styling extracted from the Figma Design */
+    body {
+        background-color: #FCFEF5; /* Base light background */
+    }
+
+    .hero-banner {
+        background-color: #D6E6C3; /* Soft sage green hero card */
+        border-radius: 28px;
+        padding: 32px 36px 20px 36px;
+    }
+
+    .search-pill-container {
+        background-color: #CDCFB7; /* Muted olive container pill */
+        border-radius: 24px;
+        padding: 12px 16px;
+    }
+
+    .search-input-pill, .select-input-pill {
+        background-color: #FFFFFF;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 20px;
+        font-size: 0.95rem;
+        box-shadow: none !important;
+    }
+
+    .btn-filter-pill {
+        background-color: #FFDDDD; /* Pink filter button */
+        color: #1C1C1C;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 24px;
+        font-weight: 600;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+        .btn-filter-pill:hover {
+            background-color: #F8C8C8;
+            color: #000000;
+        }
+
+    .event-card {
+        background-color: #CDCFB7; /* Outer card olive tint */
+        border-radius: 28px;
+        border: none;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+        }
+
+    .event-card-banner {
+        background-color: #FFFFFF; /* Inner image container white box */
+        border-radius: 20px;
+        height: 180px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .discipline-badge {
+        background-color: #E2E4D8;
+        color: #1C1C1C;
+        border-radius: 10px;
+        padding: 4px 16px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container mt-4">
+    <!-- Hero Banner Section -->
+    <div class="hero-banner mb-4 shadow-sm">
+        <h2 class="fw-bold text-dark mb-1">Discover Upcoming Events</h2>
+        <p class="text-dark fs-6 mb-4">Browse scheduled races, filter by discipline and enter a category</p>
+
+        <!-- Search & Filter Controls -->
+        <form method="get" asp-action="Index">
+            <div class="search-pill-container">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-5">
+                        <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control search-input-pill" placeholder="Search by event name or location" />
+                    </div>
+                    <div class="col-md-4">
+                        <select name="eventType" class="form-select select-input-pill">
+                            <option value="all" selected="@(Model.SelectedEventType == "all")">All Disciplines</option>
+                            <option value="run" selected="@(Model.SelectedEventType == "run")">Run</option>
+                            <option value="walk" selected="@(Model.SelectedEventType == "walk")">Walk</option>
+                            <option value="cycle" selected="@(Model.SelectedEventType == "cycle")">Cycle</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 text-end">
+                        <button type="submit" class="btn btn-filter-pill w-100">Filter</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Event Cards Grid Section -->
+    @if (!Model.Events.Any())
+    {
+        <div class="text-center py-5">
+            <p class="text-muted fs-5">No upcoming events found matching your criteria.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var ev in Model.Events)
+            {
+                <div class="col-md-4">
+                    <a asp-action="Details" asp-route-id="@ev.EventID" class="text-decoration-none">
+                        <div class="card event-card h-100 p-3 shadow-sm">
+                            <!-- Image Banner -->
+                            @if (!string.IsNullOrEmpty(ev.ImageUrl))
+                            {
+                                <img src="@ev.ImageUrl" class="event-card-banner" alt="@ev.EventName" />
+                            }
+                            else
+                            {
+                                <div class="event-card-banner d-flex align-items-center justify-content-center text-muted fw-semibold">
+                                    <span>No Image Available</span>
+                                </div>
+                            }
+
+                            <!-- Event Info -->
+                            <div class="card-body px-1 pt-3 pb-0 text-dark">
+                                <h5 class="fw-bold mb-2">@ev.EventName</h5>
+                                <p class="small mb-1 text-secondary fw-medium">@ev.EventDate.ToString("yyyy - MM - dd")</p>
+                                <p class="small mb-1 text-secondary fw-medium">@ev.Location</p>
+                                <div class="d-flex justify-content-between align-items-end mt-3">
+                                    <span class="small text-secondary fw-semibold">@ev.Distance.ToString("G29")km</span>
+                                    <span class="discipline-badge text-capitalize">@ev.EventType</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    }
+</div>
